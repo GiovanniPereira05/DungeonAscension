@@ -1,0 +1,84 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/sidebar/equipment_slot.gd" id="1_slot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/slot_frame.png" id="2_frame"]
+
+[node name="EquipmentSlot" type="Button"]
+custom_minimum_size = Vector2(0, 46)
+size_flags_horizontal = 3
+script = ExtResource("1_slot")
+
+[node name="RarityIndicator" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 4.0
+offset_right = 6.0
+offset_bottom = -4.0
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.203922, 0.184314, 0.235294, 1)
+
+[node name="MarginContainer" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 4
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="IconFrame" type="NinePatchRect" parent="MarginContainer/HBoxContainer"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+texture = ExtResource("2_frame")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="IconRect" type="TextureRect" parent="MarginContainer/HBoxContainer/IconFrame"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = -4.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+stretch_mode = 5
+
+[node name="InfoVBox" type="VBoxContainer" parent="MarginContainer/HBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="SlotNameLabel" type="Label" parent="MarginContainer/HBoxContainer/InfoVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.784314, 0.635294, 0.32549, 1)
+theme_override_font_sizes/font_size = 13
+text = "Capacete"
+
+[node name="ItemNameLabel" type="Label" parent="MarginContainer/HBoxContainer/InfoVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.603922, 0.556863, 0.470588, 1)
+theme_override_font_sizes/font_size = 13
+text = "Vazio"
+text_overrun_behavior = 3

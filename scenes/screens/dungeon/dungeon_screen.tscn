@@ -1,0 +1,210 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scenes/screens/dungeon/dungeon_screen.gd" id="1_dungeon"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environments/dungeon_bg.png" id="2_bg"]
+[ext_resource type="Texture2D" path="res://assets/sprites/environments/enemy_placeholder.png" id="3_enemy"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/rpg_stat_bar.tscn" id="4_bar"]
+
+[node name="DungeonScreen" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+script = ExtResource("1_dungeon")
+
+[node name="TopHeader" type="PanelContainer" parent="."]
+layout_mode = 2
+
+[node name="HeaderRow" type="HBoxContainer" parent="TopHeader"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="LocationVBox" type="VBoxContainer" parent="TopHeader/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RegionLabel" type="Label" parent="TopHeader/HeaderRow/LocationVBox"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Fosso dos Carcereiros"
+
+[node name="FloorLabel" type="Label" parent="TopHeader/HeaderRow/LocationVBox"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Andar 1"
+
+[node name="ProgressVBox" type="VBoxContainer" parent="TopHeader/HeaderRow"]
+custom_minimum_size = Vector2(240, 0)
+layout_mode = 2
+size_flags_vertical = 4
+theme_override_constants/separation = 4
+
+[node name="EncounterLabel" type="Label" parent="TopHeader/HeaderRow/ProgressVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Encontros: 0 / 10"
+horizontal_alignment = 1
+
+[node name="EncounterBar" type="ProgressBar" parent="TopHeader/HeaderRow/ProgressVBox"]
+custom_minimum_size = Vector2(0, 14)
+layout_mode = 2
+max_value = 10.0
+show_percentage = false
+
+[node name="BossButton" type="Button" parent="TopHeader/HeaderRow"]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+size_flags_vertical = 4
+disabled = true
+text = "Desafiar Chefe"
+
+[node name="ArenaPanel" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 1.6
+
+[node name="ArenaOverlay" type="Control" parent="ArenaPanel"]
+layout_mode = 2
+
+[node name="Backdrop" type="TextureRect" parent="ArenaPanel/ArenaOverlay"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("2_bg")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="EnemyColumn" type="VBoxContainer" parent="ArenaPanel/ArenaOverlay"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = -105.0
+offset_right = 140.0
+offset_bottom = 105.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+theme_override_constants/separation = 6
+
+[node name="EnemyNameLabel" type="Label" parent="ArenaPanel/ArenaOverlay/EnemyColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.890196, 0.780392, 0.470588, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 15
+text = "Carcereiro Esquelético (Prévia)"
+horizontal_alignment = 1
+
+[node name="EnemyHpBar" parent="ArenaPanel/ArenaOverlay/EnemyColumn" instance=ExtResource("4_bar")]
+layout_mode = 2
+
+[node name="EnemySpriteButton" type="TextureButton" parent="ArenaPanel/ArenaOverlay/EnemyColumn"]
+custom_minimum_size = Vector2(128, 128)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_default_cursor_shape = 2
+tooltip_text = "Área do inimigo — ataque manual por clique será integrado na Etapa 4."
+texture_normal = ExtResource("3_enemy")
+stretch_mode = 5
+
+[node name="FeedbackHint" type="Label" parent="ArenaPanel/ArenaOverlay/EnemyColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.66, 0.56, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.95)
+theme_override_font_sizes/font_size = 13
+text = "Números de dano, críticos e saques aparecerão aqui"
+horizontal_alignment = 1
+
+[node name="BottomSplit" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="ActionsPanel" type="PanelContainer" parent="BottomSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.1
+
+[node name="ActionsVBox" type="VBoxContainer" parent="BottomSplit/ActionsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="AutoAttackRow" type="HBoxContainer" parent="BottomSplit/ActionsPanel/ActionsVBox"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="BottomSplit/ActionsPanel/ActionsVBox/AutoAttackRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SectionTitle"
+text = "Habilidades de Combate"
+
+[node name="AutoAttackBadge" type="Label" parent="BottomSplit/ActionsPanel/ActionsVBox/AutoAttackRow"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Ataque Automático: 1,25s"
+
+[node name="SkillsGrid" type="HBoxContainer" parent="BottomSplit/ActionsPanel/ActionsVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="SkillSlot1" type="Button" parent="BottomSplit/ActionsPanel/ActionsVBox/SkillsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+tooltip_text = "Habilidade manual (custo de mana e cooldown configurados na Etapa 4/5)."
+text = "Habilidade I
+-- MP | --s"
+
+[node name="SkillSlot2" type="Button" parent="BottomSplit/ActionsPanel/ActionsVBox/SkillsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+tooltip_text = "Habilidade manual (custo de mana e cooldown configurados na Etapa 4/5)."
+text = "Habilidade II
+-- MP | --s"
+
+[node name="SkillSlot3" type="Button" parent="BottomSplit/ActionsPanel/ActionsVBox/SkillsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+tooltip_text = "Habilidade manual (custo de mana e cooldown configurados na Etapa 4/5)."
+text = "Habilidade III
+-- MP | --s"
+
+[node name="SkillSlot4" type="Button" parent="BottomSplit/ActionsPanel/ActionsVBox/SkillsGrid"]
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+tooltip_text = "Habilidade manual (custo de mana e cooldown configurados na Etapa 4/5)."
+text = "Habilidade IV
+-- MP | --s"
+
+[node name="CombatLogPanel" type="PanelContainer" parent="BottomSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ParchmentPanel"
+
+[node name="LogVBox" type="VBoxContainer" parent="BottomSplit/CombatLogPanel"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="LogTitle" type="Label" parent="BottomSplit/CombatLogPanel/LogVBox"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Registro de Combate (Últimos 6 Eventos)"
+
+[node name="LogLines" type="VBoxContainer" parent="BottomSplit/CombatLogPanel/LogVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 2

@@ -1,0 +1,173 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scenes/ui/sidebar/character_sidebar.gd" id="1_sidebar"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/rpg_stat_bar.tscn" id="2_statbar"]
+[ext_resource type="PackedScene" path="res://scenes/ui/sidebar/equipment_slot.tscn" id="3_slot"]
+[ext_resource type="Texture2D" path="res://assets/sprites/character/portrait_base.png" id="4_pbase"]
+[ext_resource type="Texture2D" path="res://assets/sprites/character/portrait_chest_none.png" id="5_pchest"]
+[ext_resource type="Texture2D" path="res://assets/sprites/character/portrait_helmet_none.png" id="6_phelm"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/icon_inventory.png" id="7_inv"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/icon_map.png" id="8_map"]
+
+[node name="CharacterSidebar" type="PanelContainer"]
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 23.0
+script = ExtResource("1_sidebar")
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 2
+horizontal_scroll_mode = 0
+
+[node name="ContentVBox" type="VBoxContainer" parent="ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="HeaderPanel" type="PanelContainer" parent="ScrollContainer/ContentVBox"]
+layout_mode = 2
+
+[node name="HeaderVBox" type="VBoxContainer" parent="ScrollContainer/ContentVBox/HeaderPanel"]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="CharacterName" type="Label" parent="ScrollContainer/ContentVBox/HeaderPanel/HeaderVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.890196, 0.780392, 0.470588, 1)
+theme_override_font_sizes/font_size = 16
+text = "Prisioneiro"
+horizontal_alignment = 1
+
+[node name="LevelBuildRow" type="HBoxContainer" parent="ScrollContainer/ContentVBox/HeaderPanel/HeaderVBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="LevelLabel" type="Label" parent="ScrollContainer/ContentVBox/HeaderPanel/HeaderVBox/LevelBuildRow"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 13
+text = "Nível 1"
+
+[node name="Divider" type="Label" parent="ScrollContainer/ContentVBox/HeaderPanel/HeaderVBox/LevelBuildRow"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.603922, 0.556863, 0.470588, 1)
+theme_override_font_sizes/font_size = 13
+text = "|"
+
+[node name="BuildLabel" type="Label" parent="ScrollContainer/ContentVBox/HeaderPanel/HeaderVBox/LevelBuildRow"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.603922, 0.556863, 0.470588, 1)
+theme_override_font_sizes/font_size = 13
+text = ""
+
+[node name="PortraitCenter" type="CenterContainer" parent="ScrollContainer/ContentVBox"]
+layout_mode = 2
+
+[node name="PortraitFrame" type="PanelContainer" parent="ScrollContainer/ContentVBox/PortraitCenter"]
+custom_minimum_size = Vector2(116, 116)
+layout_mode = 2
+
+[node name="PortraitStack" type="Control" parent="ScrollContainer/ContentVBox/PortraitCenter/PortraitFrame"]
+layout_mode = 2
+
+[node name="BaseLayer" type="TextureRect" parent="ScrollContainer/ContentVBox/PortraitCenter/PortraitFrame/PortraitStack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("4_pbase")
+stretch_mode = 5
+
+[node name="ChestplateLayer" type="TextureRect" parent="ScrollContainer/ContentVBox/PortraitCenter/PortraitFrame/PortraitStack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_pchest")
+stretch_mode = 5
+
+[node name="HelmetLayer" type="TextureRect" parent="ScrollContainer/ContentVBox/PortraitCenter/PortraitFrame/PortraitStack"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("6_phelm")
+stretch_mode = 5
+
+[node name="VitalsPanel" type="PanelContainer" parent="ScrollContainer/ContentVBox"]
+layout_mode = 2
+
+[node name="VitalsVBox" type="VBoxContainer" parent="ScrollContainer/ContentVBox/VitalsPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="HpBar" parent="ScrollContainer/ContentVBox/VitalsPanel/VitalsVBox" instance=ExtResource("2_statbar")]
+layout_mode = 2
+
+[node name="MpBar" parent="ScrollContainer/ContentVBox/VitalsPanel/VitalsVBox" instance=ExtResource("2_statbar")]
+layout_mode = 2
+
+[node name="XpBar" parent="ScrollContainer/ContentVBox/VitalsPanel/VitalsVBox" instance=ExtResource("2_statbar")]
+layout_mode = 2
+
+[node name="EquipmentPanel" type="PanelContainer" parent="ScrollContainer/ContentVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EquipVBox" type="VBoxContainer" parent="ScrollContainer/ContentVBox/EquipmentPanel"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TitleLabel" type="Label" parent="ScrollContainer/ContentVBox/EquipmentPanel/EquipVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.784314, 0.635294, 0.32549, 1)
+theme_override_font_sizes/font_size = 13
+text = "Equipamentos"
+horizontal_alignment = 1
+
+[node name="SlotsContainer" type="VBoxContainer" parent="ScrollContainer/ContentVBox/EquipmentPanel/EquipVBox"]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="HelmetSlot" parent="ScrollContainer/ContentVBox/EquipmentPanel/EquipVBox/SlotsContainer" instance=ExtResource("3_slot")]
+layout_mode = 2
+
+[node name="MainHandSlot" parent="ScrollContainer/ContentVBox/EquipmentPanel/EquipVBox/SlotsContainer" instance=ExtResource("3_slot")]
+layout_mode = 2
+
+[node name="ChestplateSlot" parent="ScrollContainer/ContentVBox/EquipmentPanel/EquipVBox/SlotsContainer" instance=ExtResource("3_slot")]
+layout_mode = 2
+
+[node name="OffHandSlot" parent="ScrollContainer/ContentVBox/EquipmentPanel/EquipVBox/SlotsContainer" instance=ExtResource("3_slot")]
+layout_mode = 2
+
+[node name="BootsSlot" parent="ScrollContainer/ContentVBox/EquipmentPanel/EquipVBox/SlotsContainer" instance=ExtResource("3_slot")]
+layout_mode = 2
+
+[node name="QuickAccessRow" type="HBoxContainer" parent="ScrollContainer/ContentVBox"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="InventoryQuickButton" type="Button" parent="ScrollContainer/ContentVBox/QuickAccessRow"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+text = "Inventário"
+icon = ExtResource("7_inv")
+
+[node name="MapQuickButton" type="Button" parent="ScrollContainer/ContentVBox/QuickAccessRow"]
+custom_minimum_size = Vector2(0, 36)
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_default_cursor_shape = 2
+text = "Mapa"
+icon = ExtResource("8_map")

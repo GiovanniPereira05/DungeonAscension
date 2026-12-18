@@ -1,0 +1,90 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/screens/crafting/crafting_screen.gd" id="1_craft"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/icon_crafting.png" id="2_icon"]
+
+[node name="CraftingScreen" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+script = ExtResource("1_craft")
+
+[node name="LockBanner" type="PanelContainer" parent="."]
+layout_mode = 2
+
+[node name="BannerRow" type="HBoxContainer" parent="LockBanner"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="AnvilIcon" type="TextureRect" parent="LockBanner/BannerRow"]
+custom_minimum_size = Vector2(36, 36)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_icon")
+stretch_mode = 5
+
+[node name="BannerVBox" type="VBoxContainer" parent="LockBanner/BannerRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="LockTitle" type="Label" parent="LockBanner/BannerRow/BannerVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.890196, 0.780392, 0.470588, 1)
+theme_override_font_sizes/font_size = 15
+text = "Crafting Bloqueado — Ferreiro Aprisionado"
+
+[node name="LockDesc" type="Label" parent="LockBanner/BannerRow/BannerVBox"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Encontre e liberte o ferreiro nos primeiros andares do Fosso dos Carcereiros para desbloquear Forja, Alquimia e Aprimoramento."
+autowrap_mode = 3
+
+[node name="TabBar" type="PanelContainer" parent="."]
+layout_mode = 2
+
+[node name="TabRow" type="HBoxContainer" parent="TabBar"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="WorkspacePanel" type="PanelContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="WorkspaceVBox" type="VBoxContainer" parent="WorkspacePanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TabContentCard" type="PanelContainer" parent="WorkspacePanel/WorkspaceVBox"]
+layout_mode = 2
+theme_type_variation = &"ParchmentPanel"
+
+[node name="CardVBox" type="VBoxContainer" parent="WorkspacePanel/WorkspaceVBox/TabContentCard"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="TabTitle" type="Label" parent="WorkspacePanel/WorkspaceVBox/TabContentCard/CardVBox"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Forja"
+
+[node name="TabBody" type="Label" parent="WorkspacePanel/WorkspaceVBox/TabContentCard/CardVBox"]
+layout_mode = 2
+text = "Receitas disponíveis aparecerão após o resgate do ferreiro."
+autowrap_mode = 3
+
+[node name="RecipesPlaceholder" type="PanelContainer" parent="WorkspacePanel/WorkspaceVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_type_variation = &"IronPanel"
+
+[node name="PlaceholderLabel" type="Label" parent="WorkspacePanel/WorkspaceVBox/RecipesPlaceholder"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Lista de receitas, verificação de materiais/ouro e botão de execução serão integrados na Etapa 7."
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

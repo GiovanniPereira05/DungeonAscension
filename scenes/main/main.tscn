@@ -1,0 +1,79 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scenes/main/main.gd" id="1_main"]
+[ext_resource type="PackedScene" path="res://scenes/ui/components/nav_bar.tscn" id="2_nav"]
+[ext_resource type="PackedScene" path="res://scenes/ui/sidebar/character_sidebar.tscn" id="3_side"]
+[ext_resource type="PackedScene" path="res://scenes/screens/dungeon/dungeon_screen.tscn" id="4_dung"]
+[ext_resource type="PackedScene" path="res://scenes/screens/gathering/gathering_screen.tscn" id="5_gath"]
+[ext_resource type="PackedScene" path="res://scenes/screens/inventory/inventory_screen.tscn" id="6_inv"]
+[ext_resource type="PackedScene" path="res://scenes/screens/crafting/crafting_screen.tscn" id="7_craf"]
+[ext_resource type="PackedScene" path="res://scenes/screens/map/map_screen.tscn" id="8_map"]
+
+[node name="Main" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.0470588, 0.0431373, 0.054902, 1)
+
+[node name="RootMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="SplitLayout" type="HBoxContainer" parent="RootMargin"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MainArea" type="VBoxContainer" parent="RootMargin/SplitLayout"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 77.0
+theme_override_constants/separation = 8
+
+[node name="NavBar" parent="RootMargin/SplitLayout/MainArea" instance=ExtResource("2_nav")]
+layout_mode = 2
+
+[node name="ScreenHost" type="Control" parent="RootMargin/SplitLayout/MainArea"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="DungeonScreen" parent="RootMargin/SplitLayout/MainArea/ScreenHost" instance=ExtResource("4_dung")]
+layout_mode = 1
+
+[node name="GatheringScreen" parent="RootMargin/SplitLayout/MainArea/ScreenHost" instance=ExtResource("5_gath")]
+visible = false
+layout_mode = 1
+
+[node name="InventoryScreen" parent="RootMargin/SplitLayout/MainArea/ScreenHost" instance=ExtResource("6_inv")]
+visible = false
+layout_mode = 1
+
+[node name="CraftingScreen" parent="RootMargin/SplitLayout/MainArea/ScreenHost" instance=ExtResource("7_craf")]
+visible = false
+layout_mode = 1
+
+[node name="MapScreen" parent="RootMargin/SplitLayout/MainArea/ScreenHost" instance=ExtResource("8_map")]
+visible = false
+layout_mode = 1
+
+[node name="CharacterSidebar" parent="RootMargin/SplitLayout" instance=ExtResource("3_side")]
+layout_mode = 2

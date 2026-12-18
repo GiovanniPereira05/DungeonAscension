@@ -1,0 +1,130 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/screens/inventory/inventory_screen.gd" id="1_inv"]
+
+[node name="InventoryScreen" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+script = ExtResource("1_inv")
+
+[node name="FilterBar" type="PanelContainer" parent="."]
+layout_mode = 2
+
+[node name="FilterRow" type="HBoxContainer" parent="FilterBar"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="MainSplit" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="GridPanel" type="PanelContainer" parent="MainSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.5
+
+[node name="GridVBox" type="VBoxContainer" parent="MainSplit/GridPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="GridHeaderRow" type="HBoxContainer" parent="MainSplit/GridPanel/GridVBox"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="MainSplit/GridPanel/GridVBox/GridHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SectionTitle"
+text = "Itens no Inventário"
+
+[node name="ActiveFilterLabel" type="Label" parent="MainSplit/GridPanel/GridVBox/GridHeaderRow"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Filtro: Todos"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="MainSplit/GridPanel/GridVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="ItemGrid" type="GridContainer" parent="MainSplit/GridPanel/GridVBox/ScrollContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/h_separation = 8
+theme_override_constants/v_separation = 8
+columns = 6
+
+[node name="InspectPanel" type="PanelContainer" parent="MainSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ParchmentPanel"
+
+[node name="InspectVBox" type="VBoxContainer" parent="MainSplit/InspectPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="InspectTitle" type="Label" parent="MainSplit/InspectPanel/InspectVBox"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Painel de Inspeção"
+
+[node name="ItemTitle" type="Label" parent="MainSplit/InspectPanel/InspectVBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "Nenhum item selecionado"
+
+[node name="RarityLabel" type="Label" parent="MainSplit/InspectPanel/InspectVBox"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Raridade: —"
+
+[node name="AttributesLabel" type="Label" parent="MainSplit/InspectPanel/InspectVBox"]
+layout_mode = 2
+text = "Atributos: —"
+autowrap_mode = 3
+
+[node name="EffectsLabel" type="Label" parent="MainSplit/InspectPanel/InspectVBox"]
+layout_mode = 2
+text = "Efeitos Especiais: —"
+autowrap_mode = 3
+
+[node name="AffinityLabel" type="Label" parent="MainSplit/InspectPanel/InspectVBox"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Afinidade de Build: —"
+
+[node name="Spacer" type="Control" parent="MainSplit/InspectPanel/InspectVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ActionRow" type="HBoxContainer" parent="MainSplit/InspectPanel/InspectVBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="EquipButton" type="Button" parent="MainSplit/InspectPanel/InspectVBox/ActionRow"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+text = "Equipar / Usar"
+
+[node name="DismantleButton" type="Button" parent="MainSplit/InspectPanel/InspectVBox/ActionRow"]
+custom_minimum_size = Vector2(0, 38)
+layout_mode = 2
+size_flags_horizontal = 3
+disabled = true
+tooltip_text = "Funcionalidade planejada para etapas futuras."
+text = "Desmontar / Vender"
+
+[node name="RarityLegendTitle" type="Label" parent="MainSplit/InspectPanel/InspectVBox"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Escala de Raridades:"
+
+[node name="RarityLegend" type="HBoxContainer" parent="MainSplit/InspectPanel/InspectVBox"]
+layout_mode = 2
+theme_override_constants/separation = 10

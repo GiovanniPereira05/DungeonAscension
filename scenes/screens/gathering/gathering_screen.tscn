@@ -1,0 +1,108 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/screens/gathering/gathering_screen.gd" id="1_gather"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/icon_gathering.png" id="2_icon"]
+
+[node name="GatheringScreen" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+script = ExtResource("1_gather")
+
+[node name="CategoryBar" type="PanelContainer" parent="."]
+layout_mode = 2
+
+[node name="CategoryRow" type="HBoxContainer" parent="CategoryBar"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ContentSplit" type="HBoxContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+
+[node name="FeaturedPanel" type="PanelContainer" parent="ContentSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"ParchmentPanel"
+
+[node name="FeaturedVBox" type="VBoxContainer" parent="ContentSplit/FeaturedPanel"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 12
+
+[node name="FeaturedTitle" type="Label" parent="ContentSplit/FeaturedPanel/FeaturedVBox"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "RECURSO SELECIONADO"
+horizontal_alignment = 1
+
+[node name="IconFrame" type="PanelContainer" parent="ContentSplit/FeaturedPanel/FeaturedVBox"]
+custom_minimum_size = Vector2(84, 84)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_type_variation = &"IronPanel"
+
+[node name="Icon" type="TextureRect" parent="ContentSplit/FeaturedPanel/FeaturedVBox/IconFrame"]
+layout_mode = 2
+texture = ExtResource("2_icon")
+stretch_mode = 5
+
+[node name="FeaturedName" type="Label" parent="ContentSplit/FeaturedPanel/FeaturedVBox"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Carvalho (Madeira)"
+horizontal_alignment = 1
+
+[node name="FeaturedMetaRow" type="HBoxContainer" parent="ContentSplit/FeaturedPanel/FeaturedVBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 18
+
+[node name="TierLabel" type="Label" parent="ContentSplit/FeaturedPanel/FeaturedVBox/FeaturedMetaRow"]
+layout_mode = 2
+text = "Tier: T1"
+
+[node name="ReqLevelLabel" type="Label" parent="ContentSplit/FeaturedPanel/FeaturedVBox/FeaturedMetaRow"]
+layout_mode = 2
+text = "Nível Necessário: 1"
+
+[node name="StockLabel" type="Label" parent="ContentSplit/FeaturedPanel/FeaturedVBox"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Estoque Atual: 0  |  Obtido por clique: +1"
+horizontal_alignment = 1
+
+[node name="GatherButton" type="Button" parent="ContentSplit/FeaturedPanel/FeaturedVBox"]
+custom_minimum_size = Vector2(180, 44)
+layout_mode = 2
+size_flags_horizontal = 4
+disabled = true
+text = "Coletar"
+
+[node name="ListPanel" type="PanelContainer" parent="ContentSplit"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_stretch_ratio = 1.2
+
+[node name="ListVBox" type="VBoxContainer" parent="ContentSplit/ListPanel"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ListTitle" type="Label" parent="ContentSplit/ListPanel/ListVBox"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Recursos Disponíveis"
+
+[node name="NoteLabel" type="Label" parent="ContentSplit/ListPanel/ListVBox"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Nomes iniciais definidos pela especificação (placeholders)."
+
+[node name="ResourceList" type="VBoxContainer" parent="ContentSplit/ListPanel/ListVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8

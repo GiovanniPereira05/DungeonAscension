@@ -1,0 +1,121 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/screens/map/map_screen.gd" id="1_map"]
+[ext_resource type="Texture2D" path="res://assets/sprites/ui/icon_map.png" id="2_icon"]
+
+[node name="MapScreen" type="VBoxContainer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 8
+script = ExtResource("1_map")
+
+[node name="HeaderPanel" type="PanelContainer" parent="."]
+layout_mode = 2
+
+[node name="HeaderRow" type="HBoxContainer" parent="HeaderPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="MapIcon" type="TextureRect" parent="HeaderPanel/HeaderRow"]
+custom_minimum_size = Vector2(28, 28)
+layout_mode = 2
+size_flags_vertical = 4
+texture = ExtResource("2_icon")
+stretch_mode = 5
+
+[node name="TitleLabel" type="Label" parent="HeaderPanel/HeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_type_variation = &"SectionTitle"
+text = "Mapa de Ascensão da Masmorra"
+
+[node name="CurrentLocationLabel" type="Label" parent="HeaderPanel/HeaderRow"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Posição Atual: Fosso dos Carcereiros — Andar 1"
+
+[node name="TowerScroll" type="ScrollContainer" parent="."]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="VerticalColumn" type="VBoxContainer" parent="TowerScroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+alignment = 2
+theme_override_constants/separation = 12
+
+[node name="UpperLockedRegion" type="PanelContainer" parent="TowerScroll/VerticalColumn"]
+layout_mode = 2
+theme_type_variation = &"IronPanel"
+
+[node name="UpperVBox" type="VBoxContainer" parent="TowerScroll/VerticalColumn/UpperLockedRegion"]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="UpperTitle" type="Label" parent="TowerScroll/VerticalColumn/UpperLockedRegion/UpperVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.603922, 0.556863, 0.470588, 1)
+theme_override_font_sizes/font_size = 15
+text = "Andares Superiores — Bloqueado"
+horizontal_alignment = 1
+
+[node name="UpperDesc" type="Label" parent="TowerScroll/VerticalColumn/UpperLockedRegion/UpperVBox"]
+layout_mode = 2
+theme_type_variation = &"MutedLabel"
+text = "Derrote o chefe da região atual para liberar a subida na masmorra. Demais regiões serão definidas posteriormente."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="AscentArrow" type="Label" parent="TowerScroll/VerticalColumn"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.784314, 0.635294, 0.32549, 1)
+theme_override_font_sizes/font_size = 18
+text = "▲"
+horizontal_alignment = 1
+
+[node name="PrisonersPitCard" type="PanelContainer" parent="TowerScroll/VerticalColumn"]
+layout_mode = 2
+theme_type_variation = &"ParchmentPanel"
+
+[node name="PitVBox" type="VBoxContainer" parent="TowerScroll/VerticalColumn/PrisonersPitCard"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="PitTitle" type="Label" parent="TowerScroll/VerticalColumn/PrisonersPitCard/PitVBox"]
+layout_mode = 2
+theme_type_variation = &"SectionTitle"
+text = "Região 1: Fosso dos Carcereiros (Desbloqueada)"
+horizontal_alignment = 1
+
+[node name="PitDesc" type="Label" parent="TowerScroll/VerticalColumn/PrisonersPitCard/PitVBox"]
+layout_mode = 2
+text = "Fundo da masmorra onde o protagonista desperta. O ferreiro encontra-se aprisionado nos primeiros andares."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="FloorsRow" type="HBoxContainer" parent="TowerScroll/VerticalColumn/PrisonersPitCard/PitVBox"]
+layout_mode = 2
+alignment = 1
+theme_override_constants/separation = 10
+
+[node name="Floor1Button" type="Button" parent="TowerScroll/VerticalColumn/PrisonersPitCard/PitVBox/FloorsRow"]
+custom_minimum_size = Vector2(130, 38)
+layout_mode = 2
+text = "Andar 1 (Atual)"
+
+[node name="Floor2Button" type="Button" parent="TowerScroll/VerticalColumn/PrisonersPitCard/PitVBox/FloorsRow"]
+custom_minimum_size = Vector2(130, 38)
+layout_mode = 2
+disabled = true
+text = "Andar 2 (Bloq.)"
+
+[node name="BossMarkerButton" type="Button" parent="TowerScroll/VerticalColumn/PrisonersPitCard/PitVBox/FloorsRow"]
+custom_minimum_size = Vector2(150, 38)
+layout_mode = 2
+disabled = true
+text = "Chefe da Região"
